@@ -1,0 +1,23 @@
+{
+  "name": "project-phoenix",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/core.test.mjs tests/net.test.mjs tests/maps.test.mjs tests/missions.test.mjs tests/security.test.mjs tests/guard.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.128.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+tests/shots/
+# Dữ liệu tài khoản thật: salt + hash mật khẩu + mã phiên đăng nhập. TUYỆT ĐỐI không đưa lên GitHub/bất kỳ nơi công khai nào.
+data/
+network_audit.txt

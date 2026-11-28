@@ -1,0 +1,7 @@
+node_modules
+data
+tests
+.git
+*.md
+network_audit.txt
+project_tree.txt

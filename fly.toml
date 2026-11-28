@@ -1,0 +1,33 @@
+# Cấu hình Fly.io. Đổi `app` thành tên chưa ai dùng (hoặc để `fly launch --copy-config` hỏi và tự sửa).
+# Quan trọng: chỉ chạy MỘT máy, vì các phòng chơi nằm trong bộ nhớ của máy đó; hai máy thì bạn bè vào lệch phòng.
+app = "project-phoenix-doi-ten"
+primary_region = "sin"            # Singapore: gần Việt Nam nhất
+
+[build]
+
+[env]
+  PORT = "8080"
+  PHOENIX_DATA = "/data"
+
+[mounts]
+  source = "phoenix_data"         # ổ đĩa lưu data/accounts.json: tài khoản, xu, skin không mất khi khởi động lại
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"      # không tự ngủ khi vắng người, để vào là chơi được ngay
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.checks]
+    [http_service.checks.health]
+      grace_period = "10s"
+      interval = "30s"
+      method = "GET"
+      path = "/health"
+      timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
