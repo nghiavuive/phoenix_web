@@ -455,6 +455,7 @@ export class Game {
       this.arsenal.view.visible = alive;
       if (alive) this.arsenal.update(intent, dt, player);
       s.sendPose(player.x, player.y, player.z, player.yaw, player.pitch);
+      s.setCrouch(player.crouch > 0.5);        // để người khác thấy mình ngồi
     }
 
     this._handle(s.update(dt));

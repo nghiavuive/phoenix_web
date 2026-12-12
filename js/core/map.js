@@ -148,7 +148,7 @@ function buildPhoenix() {
   const lights = [[13, 5.5, 11.5, 1.8], [23, 5.5, 11.5, 1.8]];
   for (const x of [12, 18, 24]) lights.push([x, 2.8, 19, 1.3], [x, 5.8, 19, 1.3, 3.25]);
   return { id: DEFAULT_MAP, name: "Khu công nghiệp", seed: LAYOUT_DATA.seed, blocks, decks, lamps, circles, props, zones, obstacles: circles,
-    roads: [{ x0: -3.2, z0: -51, x1: 3.2, z1: 51 }, { x0: -51, z0: -3.2, x1: 51, z1: 3.2 }], spawn: SPAWN,
+    roads: [{ x0: -3.2, z0: -61, x1: 3.2, z1: 61 }, { x0: -61, z0: -3.2, x1: 61, z1: 3.2 }], spawn: SPAWN,
     patches, lights, crosswalk: true, menuLook: [6, 3.2, -8],
     dirt: [{ x0: -9, z0: -30, x1: 9, z1: 30 }, { x0: -30, z0: -9, x1: 30, z1: 9 }] };
 }

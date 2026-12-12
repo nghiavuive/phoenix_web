@@ -43,6 +43,7 @@ class SimPlayer {
     this.grenades = config.START_GRENADES;
     this.smokes = config.START_SMOKES;
     this.guard = false;               // đang cầm chảo: đỡ được đạn bắn từ phía trước
+    this.crouch = false;              // đang ngồi (chỉ để người khác thấy đúng dáng; không đổi vật lý/va chạm)
     this.team = null;                 // 0 = Xanh, 1 = Đỏ (chỉ dùng ở mode "team")
   }
   get hp() { return this.stats.hp; }
@@ -433,6 +434,7 @@ export class Simulation {
 
   // ================= vật ném: lựu đạn, bom khói =================
   setGuard(pid, on) { const p = this.players.get(pid); if (p) p.guard = Boolean(on); }
+  setCrouch(pid, on) { const p = this.players.get(pid); if (p) p.crouch = Boolean(on); }
 
   /** Người chơi `pid` ném một quả từ `origin` theo hướng `dir` (đã chuẩn hoá). Trả về true nếu còn để ném. */
   throwItem(pid, kind, origin, dir) {
@@ -543,7 +545,7 @@ export class Simulation {
     return {
       t: "snap", info: this.info(),
       P: [...this.players.values()].map((p) => [p.id, r(p.x), r(p.y), r(p.z), r(p.yaw), r(p.pitch), r(p.hp), p.alive ? 1 : 0, p.score, p.kills,
-        p.deaths, p.combo, r(p.comboTimer), p.headshots, r(p.shield), p.grenades, p.smokes, p.team]),
+        p.deaths, p.combo, r(p.comboTimer), p.headshots, r(p.shield), p.grenades, p.smokes, p.team, p.crouch ? 1 : 0]),
       E: [...this.enemies.values()].map((e) => [e.id, e.kind, r(e.x), r(e.y), r(e.z), r(e.yaw), r(e.hp), r(e.maxHp), r(e.lunge), e.byAdmin ? 1 : 0]),
       S: [...this.shots.values()].map((s) => [s.id, r(s.x), r(s.y), r(s.z)]),
       K: [...this.pickups.values()].map((k) => [k.id, k.kind, r(k.x), r(k.y), r(k.z), r(k.life)]),

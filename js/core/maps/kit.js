@@ -84,7 +84,7 @@ export function kit() {
   };
 
   /** Rải cây/đá/xương rồng ngẫu nhiên (cùng seed thì ra cùng bản đồ trên mọi máy). */
-  const scatter = (rng, { count, kind, avoid = [], inner = 8, outer = 46, gap = 2.2, scale = [0.9, 1.5], radius = 0.45, height = 9 }) => {
+  const scatter = (rng, { count, kind, avoid = [], inner = 8, outer = 55, gap = 2.2, scale = [0.9, 1.5], radius = 0.45, height = 9 }) => {
     const clear = (x, z, pad) => !avoid.some((q) => x > q.x0 - pad && x < q.x1 + pad && z > q.z0 - pad && z < q.z1 + pad);
     let placed = 0;
     for (let tries = 0; placed < count && tries < count * 40; tries++) {

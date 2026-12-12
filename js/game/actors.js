@@ -177,6 +177,7 @@ class Rig {
     this.legR = joint(this.hips, d.legR, d.legX, 0);
     this.walk = Math.random() * 6;
     this.flash = 0; this.flinch = 0; this.flinchHead = 0; this.side = 1;
+    this.crouchBlend = 0;                           // 0 = đứng, 1 = ngồi hẳn (chuyển mượt)
     this.dying = -1;
     root.add(this.group);
   }
@@ -195,14 +196,16 @@ class Rig {
     return moving;
   }
 
-  /** Dáng đứng/đi + đòn đánh (attack 1 -> 0) + giật lùi khi trúng đạn. */
-  pose(moving, attack, dt, pitch = 0) {
+  /** Dáng đứng/đi + đòn đánh (attack 1 -> 0) + giật lùi khi trúng đạn. crouch: đang ngồi (chỉ người chơi khác dùng). */
+  pose(moving, attack, dt, pitch = 0, crouch = false) {
     const d = this.d, s = moving ? Math.sin(this.walk) : 0;
     this.flinch = Math.max(0, this.flinch - dt * 5);
     this.flinchHead = Math.max(0, this.flinchHead - dt * 4);
-    this.legL.rotation.x = s * d.stride; this.legR.rotation.x = -s * d.stride;
-    this.hips.position.y = d.hip + (moving ? Math.abs(Math.cos(this.walk)) * 0.06 : 0);
-    this.torso.rotation.x = d.lean + (moving ? d.lean * 0.5 : 0) - this.flinch * 0.5;
+    this.crouchBlend += ((crouch ? 1 : 0) - this.crouchBlend) * Math.min(1, dt * 8);
+    const cr = this.crouchBlend;
+    this.legL.rotation.x = s * d.stride + cr * 0.9; this.legR.rotation.x = -s * d.stride + cr * 0.9;
+    this.hips.position.y = d.hip + (moving ? Math.abs(Math.cos(this.walk)) * 0.06 : 0) - cr * 0.42;
+    this.torso.rotation.x = d.lean + (moving ? d.lean * 0.5 : 0) - this.flinch * 0.5 + cr * 0.15;
     this.torso.rotation.z = (d.sway || 0) * s;
     this.torso.rotation.y = this.flinch * 0.35 * this.side;
     this.head.rotation.x = -d.lean * 0.8 - this.flinchHead * 0.7 + pitch * RAD;
@@ -339,7 +342,7 @@ export class AvatarView extends Rig {
     const moving = this.glide(obj.x, obj.y, obj.z, dt, 5);
     this.group.rotation.y = obj.yaw * RAD;
     this.fire = Math.max(0, this.fire - dt * 6);
-    this.pose(moving, this.fire, dt, -obj.pitch * 0.6);
+    this.pose(moving, this.fire, dt, -obj.pitch * 0.6, obj.crouch);
     if (obj.hp < this.lastHp) this.hit();
     this.lastHp = obj.hp;
     this.blink(dt);

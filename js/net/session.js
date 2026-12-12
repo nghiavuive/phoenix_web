@@ -46,7 +46,7 @@ export class NetSession {
     this.names = new Map();
     this.queue = [];
     for (const p of welcome.paints || []) this.queue.push({ t: "paint", p });     // nét sơn đã có sẵn trong phòng
-    this.pose = null; this.poseT = 0; this.guard = false;
+    this.pose = null; this.poseT = 0; this.guard = false; this.crouch = false;
     socket.onmessage = (event) => { try { this._receive(JSON.parse(event.data)); } catch { /* gói lỗi: bỏ qua */ } };
     socket.onclose = () => { this.lost = true; };
     socket.onerror = () => { this.lost = true; };
@@ -88,7 +88,7 @@ export class NetSession {
 
   _player(id, name, team = null) {
     return { id, name, team, bot: false, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, hp: config.PLAYER_HP, alive: true, score: 0, kills: 0, deaths: 0, combo: 0,
-      comboTimer: 0, multiplier: 1, headshots: 0, shield: 0, grenades: config.START_GRENADES, smokes: config.START_SMOKES };
+      comboTimer: 0, multiplier: 1, headshots: 0, shield: 0, grenades: config.START_GRENADES, smokes: config.START_SMOKES, crouch: false };
   }
 
   _snapshot(m) {
@@ -101,6 +101,7 @@ export class NetSession {
       p.alive = Boolean(a[7]); p.score = a[8]; p.kills = a[9]; p.deaths = a[10]; p.combo = a[11]; p.comboTimer = a[12];
       p.multiplier = Math.max(1, Math.min(a[11], config.COMBO_MAX)); p.headshots = a[13]; p.shield = a[14]; p.grenades = a[15]; p.smokes = a[16];
       if (a[17] !== undefined) p.team = a[17];
+      p.crouch = Boolean(a[18]);
       seen.add(a[0]);
     }
     for (const id of [...this.players.keys()]) if (!seen.has(id)) this.players.delete(id);
@@ -126,6 +127,7 @@ export class NetSession {
   reset() { this._send({ t: "reset" }); }
   sendPose(x, y, z, yaw, pitch) { this.pose = [x, y, z, yaw, pitch]; }
   setGuard(on) { this.guard = on; }
+  setCrouch(on) { this.crouch = Boolean(on); }
   hitEnemy(id, damage, headshot, cause, weapon) { this._send({ t: "hit_enemy", id, dmg: damage, head: headshot, cause, w: weapon }); }
   hitPlayer(id, damage, headshot, weapon) { this._send({ t: "hit_player", id, dmg: damage, head: headshot, w: weapon }); }
   shot(muzzle, ends, weapon) { this._send({ t: "shot", w: weapon, from: muzzle.map((v) => +v.toFixed(2)), to: ends.slice(0, 8).map((p) => p.map((v) => +v.toFixed(1))) }); }
@@ -144,7 +146,7 @@ export class NetSession {
     if (this.pose && this.poseT <= 0 && this.started) {
       this.poseT = 1 / config.NET_POSE;
       const [x, y, z, yaw, pitch] = this.pose;
-      this._send({ t: "pose", x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), yaw: +yaw.toFixed(1), pitch: +pitch.toFixed(1), g: this.guard ? 1 : 0 });
+      this._send({ t: "pose", x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), yaw: +yaw.toFixed(1), pitch: +pitch.toFixed(1), g: this.guard ? 1 : 0, c: this.crouch ? 1 : 0 });
     }
     const events = this.queue;
     this.queue = [];

@@ -7,7 +7,7 @@ import { finish, kit } from "./kit.js";
 export function langQue() {
   const k = kit(), rng = new Rng(7011);
   const { box, ramp, house, wall, crate } = k;
-  k.roads.push({ x0: -3, z0: -51, x1: 3, z1: 51, color: "#a8895a", dash: false }, { x0: -51, z0: -3, x1: 51, z1: 3, color: "#a8895a", dash: false });
+  k.roads.push({ x0: -3, z0: -61, x1: 3, z1: 61, color: "#a8895a", dash: false }, { x0: -61, z0: -3, x1: 61, z1: 3, color: "#a8895a", dash: false });
   k.dirt.push(k.rect(-8, -30, 8, 30), k.rect(-30, -8, 30, 8));
 
   // ----- Đình làng (tây bắc): nền cao 0.45 m, mái cong nhiều bậc trên cột gỗ, tường hậu, lan can bên hông -----
@@ -71,9 +71,9 @@ export function langQue() {
   for (const [x, z] of [[4.2, 12], [-4.2, -12], [12, -4.2], [-12, 4.2], [4.2, -30], [-4.2, 30], [30, 4.2], [-30, -4.2]]) k.lamp(x, z);
   k.zone("SÂN LÀNG", -8, -8, 8, 8);
 
-  const avoid = [...k.zones, k.rect(-4, -52, 4, 52), k.rect(-52, -4, 52, 4), k.rect(-8, -8, 8, 8)];
-  k.scatter(rng, { count: 46, kind: "tree", avoid, scale: [0.9, 1.5], radius: 0.4 });
-  k.scatter(rng, { count: 12, kind: "rock", avoid, gap: 3, scale: [0.7, 1.4], radius: 1, height: 1.3 });
+  const avoid = [...k.zones, k.rect(-4, -62, 4, 62), k.rect(-62, -4, 62, 4), k.rect(-8, -8, 8, 8)];
+  k.scatter(rng, { count: 54, kind: "tree", avoid, scale: [0.9, 1.5], radius: 0.4 });
+  k.scatter(rng, { count: 14, kind: "rock", avoid, gap: 3, scale: [0.7, 1.4], radius: 1, height: 1.3 });
 
   return finish(k, "lang_que", "Làng quê", {
     seed: 7011, spawn: [0, -3], crosswalk: false,

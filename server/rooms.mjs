@@ -124,6 +124,7 @@ class Room {
         const at = guard.pose(sim, me, num(m.x, -99, 99), num(m.y, 0, 30), num(m.z, -99, 99), now, yaw, pitch);
         if (at) sim.setPose(id, at[0], at[1], at[2], yaw, pitch);
         sim.setGuard(id, Boolean(m.g));
+        sim.setCrouch(id, Boolean(m.c));
         break;
       }
       case "hit_enemy": {

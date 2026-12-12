@@ -34,6 +34,7 @@ export class LocalSession {
   hitPlayer(id, damage, headshot) { this.sim.hitPlayer(this.me, id, damage, headshot); }
   throwItem(kind, origin, dir) { return this.sim.throwItem(this.me, kind, origin, dir); }
   setGuard(on) { this.sim.setGuard(this.me, on); }
+  setCrouch(on) { this.sim.setCrouch(this.me, on); }
   shot() {}
   reset() {}
   close() {}

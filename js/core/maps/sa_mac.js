@@ -7,8 +7,8 @@ import { finish, kit } from "./kit.js";
 export function saMac() {
   const k = kit(), rng = new Rng(9023);
   const { box, ramp, wall, crate } = k;
-  k.roads.push({ x0: -51, z0: -3, x1: 51, z1: 3, color: "#b39a6a", dash: false }, { x0: -3, z0: -51, x1: 3, z1: 0, color: "#b39a6a", dash: false });
-  k.dirt.push(k.rect(-51, -9, 51, 9), k.rect(-9, -40, 9, 0));
+  k.roads.push({ x0: -61, z0: -3, x1: 61, z1: 3, color: "#b39a6a", dash: false }, { x0: -3, z0: -61, x1: 3, z1: 0, color: "#b39a6a", dash: false });
+  k.dirt.push(k.rect(-61, -9, 61, 9), k.rect(-9, -40, 9, 0));
 
   // ----- Trạm radar (đông bắc): nhà bê tông mái bằng, dốc lên mái, cột và chảo radar -----
   const B = { x0: 10, x1: 28, z0: 12, z1: 22, h: 3.5 };
@@ -73,9 +73,9 @@ export function saMac() {
     ramp(x0, z0, x1, z1, 0.55, axis, dir, 0, { tint: "#d9b46c", dune: true });
   }
 
-  const avoid = [...k.zones, k.rect(-52, -4, 52, 4), k.rect(-4, -52, 4, 2), k.rect(-9, -9, 9, 9)];
-  k.scatter(rng, { count: 34, kind: "cactus", avoid, scale: [0.8, 1.5], radius: 0.5, height: 3 });
-  k.scatter(rng, { count: 22, kind: "rock", avoid, gap: 3, scale: [0.7, 1.5], radius: 1, height: 1.3 });
+  const avoid = [...k.zones, k.rect(-62, -4, 62, 4), k.rect(-4, -62, 4, 2), k.rect(-9, -9, 9, 9)];
+  k.scatter(rng, { count: 40, kind: "cactus", avoid, scale: [0.8, 1.5], radius: 0.5, height: 3 });
+  k.scatter(rng, { count: 26, kind: "rock", avoid, gap: 3, scale: [0.7, 1.5], radius: 1, height: 1.3 });
 
   return finish(k, "sa_mac", "Trạm radar sa mạc", {
     seed: 9023, spawn: [0, -4], crosswalk: false,

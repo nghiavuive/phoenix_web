@@ -1,6 +1,6 @@
 // Mọi thông số cân bằng game - giữ nguyên giá trị của bản Python (phoenix/config.py).
 export const config = {
-  ARENA_RADIUS: 52.0,
+  ARENA_RADIUS: 62.0,       // bán kính đấu trường — tăng lên cho rộng rãi hơn, đỡ chật
   COMBO_MAX: 8,
   COMBO_WINDOW: 3.0,
   COOP_EXTRA: 0.5,

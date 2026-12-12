@@ -7,7 +7,7 @@ import { finish, kit } from "./kit.js";
 export function bangGia() {
   const k = kit(), rng = new Rng(3041);
   const { box, ramp, wall, crate } = k;
-  k.roads.push({ x0: -3.2, z0: -51, x1: 3.2, z1: 51, color: "#9fb0c2", dash: false }, { x0: -51, z0: -3.2, x1: 51, z1: 3.2, color: "#9fb0c2", dash: false });
+  k.roads.push({ x0: -3.2, z0: -61, x1: 3.2, z1: 61, color: "#9fb0c2", dash: false }, { x0: -61, z0: -3.2, x1: 61, z1: 3.2, color: "#9fb0c2", dash: false });
   k.dirt.push(k.rect(-8, -30, 8, 30), k.rect(-30, -8, 30, 8));
 
   // ----- Nhà chỉ huy (tây bắc): mái bằng, dốc lên mái từ phía tây -----
@@ -67,9 +67,9 @@ export function bangGia() {
   for (const [x, z, a] of [[-5.5, 6.5, "z"], [5.5, -6.5, "z"], [6.5, 5.2, "x"], [-6.5, -5.2, "x"]]) k.barrier(x, z, a, "#c8d4e0");
   k.zone("QUẢNG TRƯỜNG", -8, -8, 8, 8);
 
-  const avoid = [...k.zones, k.rect(-4, -52, 4, 52), k.rect(-52, -4, 52, 4), k.rect(-9, -9, 9, 9)];
-  k.scatter(rng, { count: 44, kind: "tree", avoid, scale: [0.9, 1.6], radius: 0.4 });
-  k.scatter(rng, { count: 10, kind: "rock", avoid, gap: 3, scale: [0.7, 1.4], radius: 1, height: 1.3 });
+  const avoid = [...k.zones, k.rect(-4, -62, 4, 62), k.rect(-62, -4, 62, 4), k.rect(-9, -9, 9, 9)];
+  k.scatter(rng, { count: 52, kind: "tree", avoid, scale: [0.9, 1.6], radius: 0.4 });
+  k.scatter(rng, { count: 12, kind: "rock", avoid, gap: 3, scale: [0.7, 1.4], radius: 1, height: 1.3 });
 
   return finish(k, "bang_gia", "Căn cứ băng giá", {
     seed: 3041, spawn: [0, -3], crosswalk: false,

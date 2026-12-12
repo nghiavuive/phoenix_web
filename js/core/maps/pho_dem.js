@@ -9,8 +9,8 @@ export function phoDem() {
   const { box, ramp, house, wall, crate, stepRoof, barrier, post, lamp, stairs } = k;
 
   // ----- Đường chính lát đá: trục bắc-nam rộng, trục đông-tây hẹp hơn (phố Hàng) -----
-  k.roads.push({ x0: -3.6, z0: -51, x1: 3.6, z1: 51, color: "#3b3e46", dash: false });
-  k.roads.push({ x0: -51, z0: -2.6, x1: 51, z1: 2.6, color: "#44474f", dash: false });
+  k.roads.push({ x0: -3.6, z0: -61, x1: 3.6, z1: 61, color: "#3b3e46", dash: false });
+  k.roads.push({ x0: -61, z0: -2.6, x1: 61, z1: 2.6, color: "#44474f", dash: false });
   k.dirt.push(k.rect(-10, -34, 10, 34), k.rect(-34, -8, 34, 8));
 
   // ----- Kênh nước giữa phố (chạy theo trục đông-tây ở phía nam): mặt nước phản chiếu đèn lồng -----
@@ -122,10 +122,10 @@ export function phoDem() {
     k.patches.push({ disc: [x, z, rng.uniform(0.6, 1.4)], color: "#2a3240", y: 0.014, water: true });
   }
 
-  const avoid = [...k.zones, k.rect(-5, -52, 5, 52), k.rect(-52, -4, 52, 4), k.rect(-10, -10, 10, 10),
+  const avoid = [...k.zones, k.rect(-5, -62, 5, 62), k.rect(-62, -4, 62, 4), k.rect(-10, -10, 10, 10),
     k.rect(-42, -24, 42, -16)];                                                                       // tránh thả cây vào kênh
-  k.scatter(rng, { count: 10, kind: "tree", avoid, scale: [0.7, 1.1], radius: 0.4, inner: 16, outer: 42 });
-  k.scatter(rng, { count: 4, kind: "rock", avoid, gap: 4, scale: [0.5, 0.9], radius: 0.7, height: 1, inner: 16, outer: 40 });
+  k.scatter(rng, { count: 14, kind: "tree", avoid, scale: [0.7, 1.1], radius: 0.4, inner: 16, outer: 52 });
+  k.scatter(rng, { count: 6, kind: "rock", avoid, gap: 4, scale: [0.5, 0.9], radius: 0.7, height: 1, inner: 16, outer: 50 });
 
   return finish(k, "pho_dem", "Phố đêm mưa", {
     seed: 5120, spawn: [0, 4], crosswalk: false,
