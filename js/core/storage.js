@@ -1,7 +1,7 @@
 // Lưu kỷ lục vào trình duyệt. Trình duyệt chặn lưu trữ thì game vẫn chạy bình thường, chỉ không nhớ kỷ lục.
 const KEY = "project-phoenix-save";
 const EMPTY = { best: 0, bestWave: 0, name: "", touch: null, mode: "solo", sensitivity: 1, volume: null, server: "",
-  graphics: null,     // mức đồ hoạ: "cao" | "thap" | null = tự chọn theo máy
+  graphics: null,     // mức đồ hoạ: "thap" | "trung" | "cao" | "sieu" | null = tự chọn theo máy
   map: "phuong_hoang",   // bản đồ đang chọn cho Sinh tồn / Đoàn kết / PvP
   missions: {} };     // tiến độ nhiệm vụ: { mã: { stars, time } }
 

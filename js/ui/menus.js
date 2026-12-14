@@ -17,7 +17,13 @@ const MODES = {
   pvp: [`Đấu tự do với ${config.BOTS_PVP} đối thủ máy. Ai hạ ${config.PVP_KILLS} mạng trước thì thắng.`, `${config.BOTS_PVP + 1} người · ${config.PVP_TIME / 60} phút`],
   mission: ["Có mục tiêu rõ ràng: thu thập dữ liệu, giữ chốt, hạ trùm, rút lui. Mỗi bản đồ có nhiệm vụ riêng; nhanh và ít bị thương thì được thêm sao.", `1 người · ${MISSIONS.length} nhiệm vụ · tối đa 3 sao`],
 };
-const GRAPHICS = { null: "Tự động", cao: "Cao", thap: "Thấp" };
+const GRAPHICS = { null: "Tự động", thap: "Thấp", trung: "Trung bình", cao: "Cao", sieu: "Siêu" };
+const GRAPHICS_HELP = {
+  thap: "Thấp: bóng vẽ sẵn, không đèn thật, không hiệu ứng — nhẹ nhất cho điện thoại và máy yếu.",
+  trung: "Trung bình: đèn thật và bóng đổ động cơ bản, chưa có hiệu ứng hậu kỳ.",
+  cao: "Cao: bóng đổ nét hơn, thêm hiệu ứng Bloom (chỗ chói phát sáng rực ra xung quanh).",
+  sieu: "Siêu: bản đồ bóng và độ phân giải render cao nhất, Bloom mạnh hơn, cảnh vật (mây...) dày hơn.",
+};
 const stars = (n) => `${"★".repeat(n)}<span class="off">${"★".repeat(3 - n)}</span>`;
 
 export class Menus {
@@ -69,8 +75,8 @@ export class Menus {
     click("btn-pause-settings", () => { this.back = "pause"; this._only("settings"); });
     click("btn-quit", () => game.toMenu());
     click("btn-again", () => (game.session.online ? game.session.reset() : game.play(game.session.mode, game.missionId)));
-    click("btn-graphics", () => {                              // Tự động -> Cao -> Thấp: mức đồ hoạ cố định lúc tải trang nên tải lại để áp dụng
-      const order = [null, "cao", "thap"], now = order.indexOf(game.save.graphics ?? null);
+    click("btn-graphics", () => {                              // Tự động -> Thấp -> Trung bình -> Cao -> Siêu: mức đồ hoạ cố định lúc tải trang nên tải lại để áp dụng
+      const order = [null, "thap", "trung", "cao", "sieu"], now = order.indexOf(game.save.graphics ?? null);
       game.save.graphics = order[(now + 1) % order.length];
       game.saveSettings();
       $("btn-graphics").textContent = "Đang áp dụng…";
@@ -175,9 +181,7 @@ export class Menus {
     $("help").textContent = touch ? HELP_TOUCH : HELP_DESKTOP;
     const chosen = this.game.save.graphics ?? null;
     $("btn-graphics").textContent = chosen === null ? `Tự động (${GRAPHICS[QUALITY]})` : GRAPHICS[chosen];
-    $("graphics-help").textContent = QUALITY === "cao"
-      ? "Cao: bóng đổ thật, vân bề mặt, cỏ và mây. Cần máy có card đồ hoạ vừa phải. Đổi mức sẽ tải lại trang."
-      : "Thấp: bóng vẽ sẵn, nhẹ cho điện thoại và máy yếu. Đổi mức sẽ tải lại trang.";
+    $("graphics-help").textContent = `${GRAPHICS_HELP[QUALITY]} Đổi mức sẽ tải lại trang.`;
   }
 
   showMain(note = "") {

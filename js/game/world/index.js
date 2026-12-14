@@ -70,7 +70,8 @@ export class World {
     const sun = new T.DirectionalLight(new T.Color(...this.theme.sunWarm), 1);
     sun.castShadow = true;
     const R = 40, shadow = sun.shadow;                    // vùng có bóng: hình vuông 80 m quanh người chơi
-    shadow.mapSize.set(4096, 4096);         // máy khoẻ thì bóng đổ nét hơn hẳn (trước 2048 cho máy yếu)
+    const shadowSize = meshes.ULTRA ? 4096 : meshes.QUALITY === "cao" ? 3072 : 2048;   // Siêu > Cao > Trung bình
+    shadow.mapSize.set(shadowSize, shadowSize);
     Object.assign(shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 400 });
     shadow.camera.updateProjectionMatrix();
     shadow.bias = -0.0005;

@@ -18,8 +18,9 @@ import { TouchOverlay } from "../ui/touchOverlay.js";
 import { AvatarView, EnemyView, ObjectiveView, PICKUP_LOOK, PickupView, ShotView, SmokeView, ThrowableView } from "./actors.js";
 import { AdminTool } from "./admin.js";
 import { Arsenal, applySkin } from "./arsenal.js";
+import { Bloom } from "./bloom.js";
 import { Effects, Sfx } from "./effects.js";
-import { LIT } from "./meshes.js";
+import { BLOOM, LIT, QUALITY, ULTRA } from "./meshes.js";
 import { PaintLayer } from "./paint.js";
 import { Player } from "./player.js";
 import { Account } from "../net/account.js";
@@ -38,11 +39,12 @@ export class Game {
     this.canvas = document.getElementById("view");
     this.fade = document.getElementById("fade");
     this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: "high-performance" });
-    this.maxRatio = Math.min(window.devicePixelRatio || 1, 3);   // máy khoẻ thì render nét hơn (trước giới hạn 2 cho máy yếu)
+    this.maxRatio = Math.min(window.devicePixelRatio || 1, ULTRA ? 3 : QUALITY === "cao" ? 2.5 : 2);   // máy khoẻ + mức đồ hoạ cao thì render nét hơn
     this.ratio = this.maxRatio;       // độ nét hiện tại; tự hạ khi máy yếu, tự tăng lại khi dư sức
     this.fps = { t: 0, n: 0 };
     this.renderer.setPixelRatio(this.ratio);
-    if (LIT) {                                        // đồ hoạ cao: bóng đổ thật, mép bóng mềm
+    this.bloom = BLOOM ? new Bloom(ULTRA ? 0.95 : 0.65, 0.8) : null;   // đồ hoạ Cao/Siêu: hiệu ứng hậu kỳ, ánh sáng chói rực nhẹ xung quanh
+    if (LIT) {                                        // đồ hoạ Trung bình trở lên: bóng đổ thật, mép bóng mềm
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = T.PCFSoftShadowMap;
     }
@@ -137,6 +139,7 @@ export class Game {
     const w = this.container.clientWidth, h = this.container.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
+    if (this.bloom) this.bloom.setSize(Math.round(w * this.ratio), Math.round(h * this.ratio));
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.touch.setAspect(w / h);
@@ -409,7 +412,8 @@ export class Game {
       else if (this.phase === GAME_OVER) this._handle(s.update(dt));   // chờ chủ phòng mở ván mới
     }
     this.world.follow(this.camera);
-    this.renderer.render(this.scene, this.camera);
+    if (this.bloom) this.bloom.render(this.renderer, this.scene, this.camera);
+    else this.renderer.render(this.scene, this.camera);
   }
 
   /** Giữ game mượt: đo tốc độ khung hình, dưới 30 thì giảm độ nét, trên 55 thì tăng lại. */

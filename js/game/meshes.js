@@ -1,21 +1,27 @@
-// Tạo lưới low-poly bằng code (bản JS của phoenix/game/meshes.py). Hai mức đồ hoạ:
-//  - "thap": bóng được "nướng" sẵn vào màu đỉnh theo hướng nắng, không cần đèn -> rất nhẹ, hợp điện thoại.
-//  - "cao" : lưới giữ màu gốc + pháp tuyến; đèn thật (mặt trời có bản đồ bóng + trời) tính sáng tối lúc vẽ,
-//            nên bóng đổ đúng: rơi lên tường, sàn, container, cả người và địch.
+// Tạo lưới low-poly bằng code (bản JS của phoenix/game/meshes.py). Bốn mức đồ hoạ:
+//  - "thap" (Thấp): bóng được "nướng" sẵn vào màu đỉnh theo hướng nắng, không cần đèn -> rất nhẹ, hợp điện thoại.
+//  - "trung" (Trung bình): đèn thật (mặt trời có bản đồ bóng + trời) tính sáng tối lúc vẽ, bóng đổ đúng lên
+//            tường, sàn, container, người và địch — nhưng chưa có hiệu ứng hậu kỳ.
+//  - "cao" (Cao): như Trung bình, cộng thêm hiệu ứng Bloom (ánh sáng/lửa chói rực ra xung quanh).
+//  - "sieu" (Siêu): như Cao, bản đồ bóng và độ phân giải render cao nhất, Bloom mạnh hơn, cảnh vật dày hơn.
 // Mức đồ hoạ chọn một lần lúc tải trang (đổi trong Cài đặt thì tải lại trang).
 import { config } from "../config.js";
 import * as storage from "../core/storage.js";
 
 const T = window.THREE;
 const TAU = Math.PI * 2;
+const LEVELS = ["thap", "trung", "cao", "sieu"];
 
 function pickQuality() {
   const q = storage.load().graphics;
-  if (q === "cao" || q === "thap") return q;
+  if (LEVELS.includes(q)) return q;
   try { return window.matchMedia("(pointer: coarse)").matches ? "thap" : "cao"; } catch { return "cao"; }
 }
 export const QUALITY = pickQuality();
-export const LIT = QUALITY === "cao";
+const LEVEL = LEVELS.indexOf(QUALITY);
+export const LIT = LEVEL >= 1;             // Trung bình trở lên: đèn thật + bóng đổ động
+export const BLOOM = LEVEL >= 2;           // Cao trở lên: hiệu ứng hậu kỳ
+export const ULTRA = QUALITY === "sieu";   // Siêu: độ phân giải cao nhất
 
 const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 // Hướng nắng và màu ánh sáng theo chủ đề của bản đồ đang dựng (đặt bằng setTheme trước khi dựng hình).
