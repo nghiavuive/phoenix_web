@@ -99,6 +99,9 @@ export const structureMethods = {
   },
 
   // ---------- đèn: đầu đèn phát sáng + quầng sáng ấm in xuống mặt đường, đèn treo trong nhà kho ----------
+  // Đèn đường (map.lamps) chỉ phát sáng ở bản đồ ban đêm (theme.stars = true, như lúc quyết định có vẽ sao hay
+  // không) — ban ngày trời sáng rồi, cột đèn vẫn đứng đó nhưng không phát sáng, như ngoài đời không ai bật đèn
+  // đường giữa trưa. Đèn treo trong nhà (map.lights) thì vẫn luôn sáng vì chỗ đó mái che khuất nắng, lúc nào cũng tối.
   _lamps() {
     const glow = new T.SpriteMaterial({ map: glowTexture("rgba(255,236,190,1)", "rgba(255,190,90,0.45)"), blending: T.AdditiveBlending, depthWrite: false });
     const pool = new T.MeshBasicMaterial({ map: glowTexture("rgba(255,214,150,0.55)", "rgba(255,180,90,0.22)"), blending: T.AdditiveBlending,
@@ -115,7 +118,7 @@ export const structureMethods = {
       p.position.set(x, floor + 0.07, z); p.scale.setScalar(size * 4.2); p.renderOrder = 3;
       this.root.add(p);
     };
-    for (const [x, z] of this.map.lamps) {
+    if (this.theme.stars) for (const [x, z] of this.map.lamps) {
       const tx = Math.abs(x) < Math.abs(z) ? -Math.sign(x) : 0, tz = tx ? 0 : -Math.sign(z);
       light(x + tx * 1.2, 4.85, z + tz * 1.2, 2.0);
     }
