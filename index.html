@@ -294,7 +294,7 @@ body { background: var(--night); color: var(--paper); font-family: var(--body); 
 .table span:nth-child(n+3) { color: var(--ash); }
 .turn { display: none; position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   background: var(--ember); color: var(--night); font-weight: 600; font-size: 13px; text-align: center; z-index: 2; }
-@media (orientation: portrait) and (pointer: coarse) { .turn { display: block; } }
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 40rem) { .turn { display: block; } }
 @media (max-width: 38rem) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .maps, .skins { grid-template-columns: 1fr; } .page h1 { font-size: calc(var(--u) * 4); } }
 
