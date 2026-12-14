@@ -26,6 +26,7 @@ export class WaveDirector {
     this.timer = 1.5;                              // đợt đầu đến nhanh
     this.queue = [];
     this.spawnTimer = 0;
+    this.stall = 0;                                 // giây đợt đã bắn hết quân nhưng còn sót vài con sống dai (chữa mẹo chừa lại 1 con dễ né để "đóng băng" đợt)
   }
   get remainingToSpawn() { return this.queue.length; }
 
@@ -48,9 +49,14 @@ export class WaveDirector {
       spawns.push(this.queue.pop());
       this.spawnTimer = Math.max(0.25, config.SPAWN_INTERVAL - 0.03 * this.number);
     }
-    if (!this.queue.length && !spawns.length && alive === 0) {
+    const stuck = !this.queue.length && !spawns.length && alive > 0;
+    this.stall = stuck ? this.stall + dt : 0;
+    // chừa đúng vài con dễ né (ví dụ pháp sư đứng xa bắn chậm) rồi đứng yên hoài không dọn nốt: sau 15 giây vẫn coi như xong đợt,
+    // đợt mới ập tới chồng lên (mấy con sót lại không biến mất, chỉ là không được phép chặn đợt kế tiếp mãi).
+    if (!this.queue.length && !spawns.length && (alive === 0 || this.stall > 15)) {
       this.fighting = false;
       this.timer = config.WAVE_REST;
+      this.stall = 0;
       return [[], "wave_clear"];
     }
     return [spawns, null];
