@@ -369,6 +369,11 @@ body { background: var(--night); color: var(--paper); font-family: var(--body); 
           <h1>Project <em>Phoenix</em></h1>
         </div>
       </div>
+      <div class="account" id="account">
+        <span class="acc-name" id="acc-name"></span><b class="acc-coins" id="acc-coins" hidden></b>
+        <button class="ghost" id="btn-account" type="button">Đăng nhập</button>
+        <button class="ghost" id="btn-shop" type="button">Cửa hàng skin</button>
+      </div>
       <div class="modes" role="group" aria-label="Chọn chế độ chơi">
         <button class="mode" type="button" data-mode="solo" id="mode-solo" aria-pressed="true"><small>MỘT MÌNH</small><strong>Sinh tồn</strong></button>
         <button class="mode" type="button" data-mode="coop" id="mode-coop" aria-pressed="false"><small>CÙNG ĐỒNG ĐỘI</small><strong>Đoàn kết</strong></button>
@@ -384,11 +389,6 @@ body { background: var(--night); color: var(--paper); font-family: var(--body); 
         <button class="ghost" id="btn-room" type="button">Phòng riêng</button>
         <button class="ghost" id="btn-settings" type="button">Cài đặt</button>
         <button class="ghost" id="btn-full" type="button">Toàn màn hình</button>
-      </div>
-      <div class="account" id="account">
-        <span class="acc-name" id="acc-name"></span><b class="acc-coins" id="acc-coins" hidden></b>
-        <button class="ghost" id="btn-account" type="button">Đăng nhập</button>
-        <button class="ghost" id="btn-shop" type="button">Cửa hàng skin</button>
       </div>
       <p class="lead" id="best"></p>
       <p class="note" id="note"></p>
