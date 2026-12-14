@@ -82,7 +82,7 @@ export function langQue() {
       sun: [0.5, 0.78, -0.38], sunWarm: [0.8, 0.7, 0.5], shadeCool: [0.42, 0.48, 0.6],
       grass: "#74b04c", gravel: "#b09a6c", asphalt: "#a8895a",
       mountains: ["#6f9a7a", "#7fa882", "#5f8f78"], snowCaps: false, treeStyle: "round",
-      treeColors: ["#3f9a4a", "#4fae54", "#2f8a45", "#63b955"], clouds: 22,
+      treeColors: ["#3f9a4a", "#4fae54", "#2f8a45", "#63b955"], clouds: 28,
     },
   });
 }

@@ -135,7 +135,7 @@ export function phoDem() {
       grass: "#2a3140", gravel: "#3a3e46", asphalt: "#44474f",
       mountains: ["#2a2a3a", "#36364a", "#242436"], snowCaps: false, treeStyle: "round",
       treeColors: ["#2e5a3a", "#3f7a48", "#265030", "#508a5a"],
-      clouds: 10, stars: true,
+      clouds: 14, stars: true,
       sunColor: ["rgba(255,180,120,1)", "rgba(255,110,70,0.5)"],
       grassBlades: ["#2f4a3a", "#3a5848", "#263c30"], lampBoost: 2.0,
     },

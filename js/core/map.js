@@ -20,7 +20,7 @@ export const DEFAULT_THEME = {
   sun: config.SUN, sunWarm: config.SUN_WARM, shadeCool: config.SHADE_COOL,
   grass: "#6aa24a", gravel: "#9a9482", asphalt: "#43464b",
   mountains: ["#6f8a8f", "#7b8f7a", "#64808c"], snowCaps: true, mountainShape: "cone",
-  treeStyle: "pine", treeColors: ["#2f8f4a", "#3aa35a", "#257a52", "#4aa845"], clouds: 16, stars: false,
+  treeStyle: "pine", treeColors: ["#2f8f4a", "#3aa35a", "#257a52", "#4aa845"], clouds: 22, stars: false,
   sunColor: ["rgba(255,250,235,1)", "rgba(255,214,150,0.55)"], grassBlades: ["#5f9a3e", "#6fae45", "#4f8a38", "#7dba52"], lampBoost: 1,
 };
 

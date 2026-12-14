@@ -84,7 +84,7 @@ export function saMac() {
       sun: [0.32, 0.92, -0.22], sunWarm: [0.92, 0.8, 0.52], shadeCool: [0.46, 0.45, 0.5],
       grass: "#d9b46c", gravel: "#bf9d62", asphalt: "#b39a6a",
       mountains: ["#b5835a", "#c08f62", "#a87550"], snowCaps: false, mountainShape: "mesa",
-      treeStyle: "dead", treeColors: ["#7a6a4a"], rockTint: "#b89a72", clouds: 8, grassBlades: ["#b79a58", "#c4a862", "#a88a4c"],
+      treeStyle: "dead", treeColors: ["#7a6a4a"], rockTint: "#b89a72", clouds: 12, grassBlades: ["#b79a58", "#c4a862", "#a88a4c"],
     },
   });
 }

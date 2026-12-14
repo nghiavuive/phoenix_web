@@ -38,7 +38,7 @@ export class Game {
     this.canvas = document.getElementById("view");
     this.fade = document.getElementById("fade");
     this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: "high-performance" });
-    this.maxRatio = Math.min(window.devicePixelRatio || 1, 2);
+    this.maxRatio = Math.min(window.devicePixelRatio || 1, 3);   // máy khoẻ thì render nét hơn (trước giới hạn 2 cho máy yếu)
     this.ratio = this.maxRatio;       // độ nét hiện tại; tự hạ khi máy yếu, tự tăng lại khi dư sức
     this.fps = { t: 0, n: 0 };
     this.renderer.setPixelRatio(this.ratio);
