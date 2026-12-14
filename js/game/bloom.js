@@ -35,7 +35,7 @@ export class Bloom {
   constructor(strength = 0.7, threshold = 0.8) {
     this.scene = new T.Scene();
     this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.sceneRT = new T.WebGLRenderTarget(2, 2);
+    this.sceneRT = new T.WebGLRenderTarget(2, 2, { samples: 4 });   // vẽ qua bước đệm nên phải tự khử răng cưa lại (WebGL2 mới có, không có thì bỏ qua)
     this.brightRT = new T.WebGLRenderTarget(2, 2, { depthBuffer: false });
     this.blurA = new T.WebGLRenderTarget(2, 2, { depthBuffer: false });
     this.blurB = new T.WebGLRenderTarget(2, 2, { depthBuffer: false });
