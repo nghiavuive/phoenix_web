@@ -304,7 +304,8 @@ function nameTag(text, tint) {
   g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = 6; g.strokeStyle = "rgba(11,18,32,0.85)"; g.strokeText(text, 128, 32);
   g.fillStyle = tint; g.fillText(text, 128, 32);
-  const sprite = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false, transparent: true }));
+  // depthTest bật: tên bị tường/vật cản che đúng như vật thể thật, không lộ vị trí qua tường nữa.
+  const sprite = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: true, transparent: true }));
   sprite.scale.set(1.5, 0.375, 1);
   return sprite;
 }
